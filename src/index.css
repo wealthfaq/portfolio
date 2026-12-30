@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #111111;
+  --color-ink-muted: #52525b;
+  --color-ink-subtle: #71717a;
+  --color-canvas: #ffffff;
+  --color-surface: #f7f8f6;
+  --color-surface-alt: #f1f3ef;
+  --color-hairline: #e4e4e7;
+  --color-lime-glow: #a8f92e;
+  --color-lime-soft: #d9fc98;
+  --color-lime-deep: #4e7a00;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+  }
+}
+
+.aura-hero {
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 44%, rgba(168, 249, 46, 0.56) 0%, rgba(206, 252, 118, 0.32) 42%, rgba(255, 255, 255, 0) 74%),
+    radial-gradient(ellipse 28% 36% at 12% 38%, rgba(168, 249, 46, 0.28) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 30% 38% at 88% 36%, rgba(168, 249, 46, 0.32) 0%, rgba(255, 255, 255, 0) 72%);
+}
+
+.aura-band {
+  background:
+    radial-gradient(ellipse 52% 62% at 50% 46%, rgba(168, 249, 46, 0.42) 0%, rgba(217, 252, 152, 0.18) 48%, rgba(255, 255, 255, 0) 78%);
+}
+
+.aura-cta {
+  background:
+    linear-gradient(180deg, rgba(168, 249, 46, 0.58) 0%, rgba(217, 252, 152, 0.32) 55%, rgba(255, 255, 255, 1) 100%);
+}
+
+.section-anchor {
+  scroll-margin-top: 6rem;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
